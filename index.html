@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RanSMAP — Infinity Scan Ransomware Detection System</title>
+  <link rel="icon" href="data:,">
+
+  <!-- Offline Vendored Chart.js -->
+  <script src="/lib/chart.umd.min.js"></script>
+
+  <!-- Vanilla CSS Stylesheets -->
+  <link rel="stylesheet" href="/css/style.css?v=2.2.0">
+  <link rel="stylesheet" href="/css/components.css?v=2.2.0">
+</head>
+
+<body class="gilded-universe">
+
+  <!-- Full-Viewport Dynamic Color-Shifting Backdrop & Particle Canvas -->
+  <div class="obsidian-backdrop">
+    <div class="aurora-beam beam-primary"></div>
+    <div class="aurora-beam beam-secondary"></div>
+    <div class="hex-grid-overlay"></div>
+  </div>
+  <canvas id="ambient-particles"></canvas>
+  <div id="chromatic-shockwave" class="chromatic-shockwave"></div>
+
+  <!-- =====================================================
+       TOP NAVIGATION
+       ===================================================== -->
+  <header class="app-header">
+    <div class="brand-section">
+      <div class="brand-emblem-icon">◈</div>
+      <div class="brand-titles">
+        <h1>RanSMAP <span class="gold-tag">RESEARCH CONSOLE</span></h1>
+        <p>1D-CNN + Stacked LSTM Storage &amp; Memory Behavioral Analysis</p>
+      </div>
+    </div>
+
+    <!-- 6-Step Live Chromatic Strip -->
+    <div class="header-step-hud" title="6-Channel Infinity Scan Pipeline">
+      <div class="hud-pill" data-hud-channel="ata_read.csv" style="--c:#3b82f6;"><span>01</span></div>
+      <div class="hud-pill" data-hud-channel="ata_write.csv" style="--c:#eab308;"><span>02</span></div>
+      <div class="hud-pill" data-hud-channel="mem_read.csv" style="--c:#ef4444;"><span>03</span></div>
+      <div class="hud-pill" data-hud-channel="mem_write.csv" style="--c:#a855f7;"><span>04</span></div>
+      <div class="hud-pill" data-hud-channel="mem_readwrite.csv" style="--c:#10b981;"><span>05</span></div>
+      <div class="hud-pill" data-hud-channel="mem_exec.csv" style="--c:#f97316;"><span>06</span></div>
+    </div>
+
+    <div class="header-status">
+      <nav class="nav-tabs">
+        <button class="nav-tab-btn active" data-tab="tab-detection">Live Detection</button>
+        <button class="nav-tab-btn" data-tab="tab-history">Scan History</button>
+        <button class="nav-tab-btn" data-tab="tab-analytics">Security Analytics</button>
+        <button class="nav-tab-btn" data-tab="tab-evaluation">Paper Benchmarks</button>
+        <button class="nav-tab-btn" data-tab="tab-dataset">Researcher Console</button>
+      </nav>
+      <div class="session-chip">
+        <div class="user-avatar">◈</div>
+        <div class="user-meta">
+          <span class="user-name">Researcher</span>
+          <span class="user-role">LOCAL MODE</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Body -->
+  <main class="app-main">
+
+    <!-- 1. LIVE DETECTION TAB -->
+    <section id="tab-detection" class="tab-pane active">
+      <div class="command-grid">
+
+        <!-- LEFT COLUMN: 6-CHANNEL TELEMETRY STACK -->
+        <div class="card obsidian-card ingest-panel">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="status-beacon"></span> Infinity Scan Trace Channels
+            </div>
+            <span class="step-badge" id="charged-counter">0 / 6 LOADED</span>
+          </div>
+
+          <input type="file" id="file-input" multiple accept=".csv,.zip" class="hidden">
+
+          <div id="dropzone" class="dropzone">
+            <div class="dropzone-ring"><span>⬆</span></div>
+            <p><strong>Drop 6 Hypervisor CSV Traces</strong> or a ZIP Archive</p>
+            <span>ata_read • ata_write • mem_read • mem_write • mem_readwrite • mem_exec • .zip</span>
+          </div>
+
+          <!-- Vertical 6-Channel Stack with Individual Progress Bars -->
+          <div class="file-checklist channel-stack">
+            <div class="file-chip channel-row" data-file="ata_read.csv" style="--ch-color:#3b82f6;">
+              <div class="row-gem"></div>
+              <div class="row-info">
+                <div class="row-top">
+                  <span class="file-name">ata_read.csv</span>
+                  <span class="channel-tag">CH-01 • STORAGE READ</span>
+                </div>
+                <div class="row-meter">
+                  <div class="row-meter-fill"></div>
+                </div>
+              </div>
+              <span class="chip-status">○</span>
+            </div>
+
+            <div class="file-chip channel-row" data-file="ata_write.csv" style="--ch-color:#eab308;">
+              <div class="row-gem"></div>
+              <div class="row-info">
+                <div class="row-top">
+                  <span class="file-name">ata_write.csv</span>
+                  <span class="channel-tag">CH-02 • DISK WRITE</span>
+                </div>
+                <div class="row-meter">
+                  <div class="row-meter-fill"></div>
+                </div>
+              </div>
+              <span class="chip-status">○</span>
+            </div>
+
+            <div class="file-chip channel-row" data-file="mem_read.csv" style="--ch-color:#ef4444;">
+              <div class="row-gem"></div>
+              <div class="row-info">
+                <div class="row-top">
+                  <span class="file-name">mem_read.csv</span>
+                  <span class="channel-tag">CH-03 • MEMORY READ</span>
+                </div>
+                <div class="row-meter">
+                  <div class="row-meter-fill"></div>
+                </div>
+              </div>
+              <span class="chip-status">○</span>
+            </div>
+
+            <div class="file-chip channel-row" data-file="mem_write.csv" style="--ch-color:#a855f7;">
+              <div class="row-gem"></div>
+              <div class="row-info">
+                <div class="row-top">
+                  <span class="file-name">mem_write.csv</span>
+                  <span class="channel-tag">CH-04 • MEMORY WRITE</span>
+                </div>
+                <div class="row-meter">
+                  <div class="row-meter-fill"></div>
+                </div>
+              </div>
+              <span class="chip-status">○</span>
+            </div>
+
+            <div class="file-chip channel-row" data-file="mem_readwrite.csv" style="--ch-color:#10b981;">
+              <div class="row-gem"></div>
+              <div class="row-info">
+                <div class="row-top">
+                  <span class="file-name">mem_readwrite.csv</span>
+                  <span class="channel-tag">CH-05 • R/W MUTATION</span>
+                </div>
+                <div class="row-meter">
+                  <div class="row-meter-fill"></div>
+                </div>
+              </div>
+              <span class="chip-status">○</span>
+            </div>
+
+            <div class="file-chip channel-row" data-file="mem_exec.csv" style="--ch-color:#f97316;">
+              <div class="row-gem"></div>
+              <div class="row-info">
+                <div class="row-top">
+                  <span class="file-name">mem_exec.csv</span>
+                  <span class="channel-tag">CH-06 • PAGE EXECUTION</span>
+                </div>
+                <div class="row-meter">
+                  <div class="row-meter-fill"></div>
+                </div>
+              </div>
+              <span class="chip-status">○</span>
+            </div>
+          </div>
+
+          <button id="scan-btn" class="btn btn-primary gilded-launch-btn" disabled>
+            <div id="scan-spinner" class="spinner hidden"></div>
+            <span id="scan-btn-text">Initiate Infinity Scan (Select Files)</span>
+          </button>
+        </div>
+
+        <!-- CENTER/RIGHT STAGE: SVG CONDUIT + GILDED SHIELD EMBLEM + RESULTS -->
+        <div class="stage-column">
+
+          <!-- Gilded Shield Reactor & Animated Energy Conduit -->
+          <div id="emblem-reactor-card" class="card obsidian-card emblem-reactor-card">
+            <div class="reactor-header-bar">
+              <span class="reactor-kicker" id="reactor-step-badge">INFINITY SCAN // STANDBY</span>
+              <span class="reactor-file-readout" id="reactor-file-badge">6 Channels Ready for Infinity Scan</span>
+            </div>
+
+            <div class="conduit-shield-wrapper">
+              <!-- Animated SVG Fiber Conduit feeding into Shield -->
+              <svg class="conduit-svg" viewBox="0 0 220 260" preserveAspectRatio="none">
+                <path class="conduit-track" d="M 0,25 C 90,25 110,130 220,130" />
+                <path class="conduit-track" d="M 0,67 C 90,67 110,130 220,130" />
+                <path class="conduit-track" d="M 0,109 C 90,109 110,130 220,130" />
+                <path class="conduit-track" d="M 0,151 C 90,151 110,130 220,130" />
+                <path class="conduit-track" d="M 0,193 C 90,193 110,130 220,130" />
+                <path class="conduit-track" d="M 0,235 C 90,235 110,130 220,130" />
+
+                <path id="pulse-line-0" class="conduit-pulse" d="M 0,25 C 90,25 110,130 220,130" />
+                <path id="pulse-line-1" class="conduit-pulse" d="M 0,67 C 90,67 110,130 220,130" />
+                <path id="pulse-line-2" class="conduit-pulse" d="M 0,109 C 90,109 110,130 220,130" />
+                <path id="pulse-line-3" class="conduit-pulse" d="M 0,151 C 90,151 110,130 220,130" />
+                <path id="pulse-line-4" class="conduit-pulse" d="M 0,193 C 90,193 110,130 220,130" />
+                <path id="pulse-line-5" class="conduit-pulse" d="M 0,235 C 90,235 110,130 220,130" />
+              </svg>
+
+              <!-- Central Gilded Shield Emblem Arena -->
+              <div class="gilded-shield-arena" id="shield-arena">
+                <div class="astrolabe-ring ring-outer"></div>
+                <div class="astrolabe-ring ring-inner"></div>
+                <div class="shield-crest">
+                  <div class="radar-sweep"></div>
+                </div>
+
+                <!-- 6 Faceted Channel Gems Inlaid in the Crest -->
+                <div class="shield-gem-node node-1" data-shield-node="ata_read.csv" style="--g-color:#3b82f6;">
+                  <div class="gem-crystal"></div>
+                  <span class="node-label">CH-01</span>
+                </div>
+                <div class="shield-gem-node node-2" data-shield-node="ata_write.csv" style="--g-color:#eab308;">
+                  <div class="gem-crystal"></div>
+                  <span class="node-label">CH-02</span>
+                </div>
+                <div class="shield-gem-node node-3" data-shield-node="mem_read.csv" style="--g-color:#ef4444;">
+                  <div class="gem-crystal"></div>
+                  <span class="node-label">CH-03</span>
+                </div>
+                <div class="shield-gem-node node-4" data-shield-node="mem_write.csv" style="--g-color:#a855f7;">
+                  <div class="gem-crystal"></div>
+                  <span class="node-label">CH-04</span>
+                </div>
+                <div class="shield-gem-node node-5" data-shield-node="mem_readwrite.csv" style="--g-color:#10b981;">
+                  <div class="gem-crystal"></div>
+                  <span class="node-label">CH-05</span>
+                </div>
+                <div class="shield-gem-node node-6" data-shield-node="mem_exec.csv" style="--g-color:#f97316;">
+                  <div class="gem-crystal"></div>
+                  <span class="node-label">CH-06</span>
+                </div>
+
+                <!-- Central Core Readout -->
+                <div class="shield-core-emblem" id="shield-core">
+                  <div class="core-ring"></div>
+                  <span class="core-pct" id="reactor-pct">IDLE</span>
+                  <span class="core-sub">1D-CNN</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="reactor-status-footer">
+              <h2 id="stage-title">Infinity Scan Behavioral Engine</h2>
+              <p id="stage-subtitle">Upload 6 CSV trace files or select a sample to launch Infinity Scan</p>
+              <div class="chromatic-progress-track">
+                <div id="scan-progress-bar" class="chromatic-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Results Pane -->
+          <div id="results-pane" class="hidden">
+            <!-- Verdict Banner -->
+            <div id="verdict-banner" class="verdict-banner">
+              <div class="verdict-badge-large" id="verdict-text">
+                ANALYZING...
+              </div>
+              <div class="verdict-score">
+                <div class="score-num" id="verdict-score">0.0%</div>
+                <div class="score-label">Model Confidence</div>
+              </div>
+            </div>
+
+            <!-- Summary Metrics -->
+            <div class="stats-row">
+              <div class="stat-widget">
+                <div class="stat-label">Peak Write Speed</div>
+                <div class="stat-value" id="peak-write-val">-</div>
+              </div>
+              <div class="stat-widget">
+                <div class="stat-label">Peak Storage Entropy</div>
+                <div class="stat-value" id="storage-entropy-val">-</div>
+              </div>
+              <div class="stat-widget">
+                <div class="stat-label">Peak Memory Entropy</div>
+                <div class="stat-value" id="memory-entropy-val">-</div>
+              </div>
+              <div class="stat-widget">
+                <div class="stat-label">4 KiB Pages Read/Written</div>
+                <div class="stat-value" id="total-4kb-val">-</div>
+              </div>
+              <div class="stat-widget">
+                <div class="stat-label">2 MiB Huge Pages</div>
+                <div class="stat-value" id="total-2mb-val">-</div>
+              </div>
+            </div>
+
+            <!-- Verdict actions / model provenance -->
+            <div class="result-action-bar">
+              <div class="result-meta">
+                <span class="result-meta-label">Scan</span>
+                <span id="result-scan-id" class="result-meta-value">#—</span>
+                <span class="result-meta-label">Model</span>
+                <span id="result-model-label" class="result-meta-value">—</span>
+              </div>
+              <div class="result-actions">
+                <button id="btn-read-more-shap" class="btn btn-primary btn-compact btn-shap-trigger" type="button"
+                  title="Generate comprehensive SHAP feature importance analysis">
+                  <span id="shap-btn-spinner" class="spinner-inline hidden"></span>
+                  <span id="shap-btn-text">🔍 Read More: Detailed SHAP Analysis</span>
+                </button>
+                <button id="view-details-btn" class="btn btn-secondary btn-compact" type="button">View full
+                  analysis</button>
+                <a id="download-report-btn" class="btn btn-secondary btn-compact" href="#" download>⬇ PDF report</a>
+              </div>
+            </div>
+
+            <!-- Interactive SHAP Explainability Panel (On-Demand) -->
+            <div id="shap-explanation-panel" class="card obsidian-card shap-explanation-panel hidden">
+              <div class="card-header shap-header">
+                <div>
+                  <div class="card-title">
+                    <span class="shap-emblem">🔬</span>
+                    <span>Overall SHAP Summary &amp; Feature Attribution</span>
+                  </div>
+                  <span class="shap-subtext">Authentic Shapley Additive exPlanations calculated via CNN-LSTM coalition
+                    forward passes</span>
+                </div>
+                <div class="shap-header-actions">
+                  <span id="shap-calc-badge" class="step-badge">KERNEL-SHAP</span>
+                  <button id="shap-toggle-btn" class="btn btn-secondary btn-compact" type="button"
+                    title="Collapse or Expand SHAP Analysis">▲ Collapse</button>
+                </div>
+              </div>
+
+              <!-- Top Metrics / Axiom Verification Strip -->
+              <div class="shap-summary-strip">
+                <div class="shap-stat-box">
+                  <div class="shap-stat-label">Baseline Probability (E[f(x)])</div>
+                  <div class="shap-stat-val" id="shap-base-val">18.5%</div>
+                  <div class="shap-stat-hint">Neutral Expected Baseline</div>
+                </div>
+                <div class="shap-stat-box">
+                  <div class="shap-stat-label">Prediction (f(x))</div>
+                  <div class="shap-stat-val" id="shap-pred-val">98.9%</div>
+                  <div class="shap-stat-hint">Model Output Risk</div>
+                </div>
+                <div class="shap-stat-box">
+                  <div class="shap-stat-label">Attribution Delta (Δ)</div>
+                  <div class="shap-stat-val highlight" id="shap-delta-val">+80.4%</div>
+                  <div class="shap-stat-hint">Total SHAP Shift (Σφᵢ)</div>
+                </div>
+                <div class="shap-stat-box">
+                  <div class="shap-stat-label">Mean |SHAP| Value</div>
+                  <div class="shap-stat-val" id="shap-mean-abs-val">0.078</div>
+                  <div class="shap-stat-hint">Global Importance</div>
+                </div>
+                <div class="shap-stat-box">
+                  <div class="shap-stat-label">Efficiency Axiom Status</div>
+                  <div class="shap-stat-val text-success" id="shap-efficiency-status">✓ EXACT MATCH</div>
+                  <div class="shap-stat-hint">Σφᵢ = f(x) - E[f(x)]</div>
+                </div>
+              </div>
+
+              <!-- SHAP Summary Callout -->
+              <div class="shap-callout-card" id="shap-callout-text">
+                Calculating SHAP attribution...
+              </div>
+
+              <!-- Visualizations Row: Divergence Chart + Beeswarm Distribution -->
+              <div class="shap-charts-row">
+                <!-- Diverging Bar Chart -->
+                <div class="shap-chart-box">
+                  <div class="chart-box-header">
+                    <h4>📊 Feature Attribution Divergence</h4>
+                    <span class="chart-box-sub">Red = Increased Ransomware Risk (Right) · Green = Supported Benign
+                      (Left)</span>
+                  </div>
+                  <div class="chart-canvas-wrap">
+                    <canvas id="shapDivergenceChart"></canvas>
+                  </div>
+                </div>
+
+                <!-- Beeswarm / Temporal Distribution Chart -->
+                <div class="shap-chart-box">
+                  <div class="chart-box-header">
+                    <h4>🐝 SHAP Beeswarm Distribution (30s Timeline)</h4>
+                    <span class="chart-box-sub">Each point is a 3-second execution epoch · Position = SHAP Impact ·
+                      Color = Signal Intensity</span>
+                  </div>
+                  <div class="chart-canvas-wrap">
+                    <canvas id="shapBeeswarmChart"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Detailed Feature Breakdown Section -->
+              <div class="shap-feature-breakdown-section">
+                <div class="section-title-bar">
+                  <h3>🔍 Detailed Feature-Wise Telemetry &amp; Cybersecurity Interpretation</h3>
+                  <div class="feature-filter-tabs">
+                    <button class="filter-tab-btn active" data-filter="top">Top Influential (8)</button>
+                    <button class="filter-tab-btn" data-filter="pos">Threat Factors (+)</button>
+                    <button class="filter-tab-btn" data-filter="neg">Benign Anchors (-)</button>
+                    <button class="filter-tab-btn" data-filter="all">All 23 Paper Features</button>
+                  </div>
+                </div>
+
+                <div class="shap-cards-grid" id="shap-cards-grid">
+                  <!-- Dynamically populated feature cards -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Explainable AI + Unknown Pattern -->
+            <div class="xai-grid">
+              <div class="card obsidian-card xai-card">
+                <div class="card-header">
+                  <div class="card-title"><span>🧠</span> Why this verdict?</div>
+                  <span id="xai-method-badge" class="step-badge">XAI</span>
+                </div>
+                <p id="xai-summary" class="xai-summary muted">Explainability is loading...</p>
+                <div class="xai-chart-wrap">
+                  <canvas id="xaiFeatureChart"></canvas>
+                </div>
+                <div id="xai-reasons" class="reason-list"></div>
+              </div>
+
+              <div class="card obsidian-card novelty-card">
+                <div class="card-header">
+                  <div class="card-title"><span>🛰️</span> Unknown behavior check</div>
+                  <span id="novelty-badge" class="step-badge">SCANNING</span>
+                </div>
+                <div class="novelty-body">
+                  <div class="novelty-score-panel">
+                    <div class="novelty-score-line">
+                      <span id="novelty-score" class="novelty-score">—</span>
+                      <span class="novelty-score-unit">/ 100</span>
+                    </div>
+                    <strong id="novelty-level" class="novelty-level">Waiting for scan</strong>
+                    <div id="novelty-scale" class="novelty-scale" role="progressbar" aria-label="Unknown behavior score"
+                      aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                      <div id="novelty-scale-fill" class="novelty-scale-fill" style="width:0%;"></div>
+                    </div>
+                    <div class="novelty-scale-labels" aria-hidden="true">
+                      <span>Known</span><span>Review</span><span>Unusual</span>
+                    </div>
+                  </div>
+                  <div class="novelty-copy">
+                    <h3 id="novelty-label">Awaiting scan</h3>
+                    <p id="novelty-summary" class="muted">This simple scale compares the trace with known behavior. A
+                      high score means “review this,” not “definitely malware.”</p>
+                  </div>
+                </div>
+                <div id="novelty-signals" class="novelty-signals"></div>
+              </div>
+            </div>
+
+            <!-- AI analyst explanation (separate from the XAI verdict card) -->
+            <div class="card obsidian-card ai-analyst-card">
+              <div class="card-header">
+                <div class="card-title"><span aria-hidden="true">✨</span> AI analyst explanation</div>
+                <span id="ai-analysis-badge" class="ai-source-badge analyst">ANALYST</span>
+              </div>
+              <div class="ai-analyst-intro">
+                A plain-language explanation built from the verdict, confidence, and explainable evidence.
+                It works without an external AI service.
+              </div>
+              <div id="ai-analysis" class="ai-analysis" aria-live="polite">
+                <div id="ai-analysis-status" class="ai-analysis-status" hidden>
+                  <span class="ai-spinner" aria-hidden="true"></span>
+                  <span id="ai-analysis-status-text">Preparing AI analysis...</span>
+                </div>
+                <p id="ai-analysis-notice" class="ai-analysis-notice" hidden></p>
+                <div id="ai-analysis-content" class="ai-analysis-content" hidden></div>
+                <p id="ai-analysis-disclaimer" class="ai-analysis-disclaimer" hidden></p>
+              </div>
+            </div>
+
+            <!-- Simple behavioral-risk overview using easy-to-read horizontal bars. -->
+            <div class="card obsidian-card behavioral-risk-card">
+              <div class="card-header">
+                <div class="card-title"><span aria-hidden="true">📶</span> Behavioral risk overview</div>
+                <span class="card-subtitle">0–100 signals · higher means more unusual or worth reviewing</span>
+              </div>
+              <div id="behaviorRiskFactors" class="risk-factor-list"></div>
+              <p class="analytics-note">These bars explain the evidence behind the verdict. They are not a separate
+                verdict.</p>
+            </div>
+
+            <!-- Simplified entropy chart -->
+            <div class="card obsidian-card entropy-card">
+              <div class="card-header">
+                <div class="card-title"><span>🔐</span> How scrambled did the data look?</div>
+                <span class="card-subtitle">Shannon entropy: 0 = plain text · 8 = random/encrypted</span>
+              </div>
+              <div class="chart-stage entropy-stage">
+                <canvas id="entropyChart"></canvas>
+              </div>
+              <p class="chart-explain">
+                A line above the red dashed threshold (7.0) means the data looked encrypted.
+                <span class="legend-dot legend-dot-storage"></span> Disk writes
+                <span class="legend-dot legend-dot-memory"></span> Memory writes
+              </p>
+            </div>
+
+            <!-- Simplified write-speed chart -->
+            <div class="card obsidian-card" style="margin-bottom: 20px;">
+              <div class="card-header">
+                <div class="card-title">
+                  <span>📈</span> How fast did the disk write? (last 30 seconds)
+                </div>
+                <span class="card-subtitle">Megabytes written per second</span>
+              </div>
+              <div class="chart-stage timeline-stage">
+                <canvas id="timelineChart"></canvas>
+              </div>
+              <div class="chart-readout" data-chart-readout>Hover the timeline to inspect a 100 ms window.</div>
+
+              <!-- Replay Box -->
+              <div class="replay-box">
+                <button id="play-btn" class="btn btn-secondary" style="width: auto; padding: 6px 14px;">
+                  ▶ Play 30s Replay
+                </button>
+                <span class="replay-time" id="replay-time-display">t = 0.0s</span>
+                <input type="range" id="replay-slider" min="0" max="299" value="0">
+                <span style="font-size: 0.8rem; color: var(--text-muted);" id="replay-window-stats"></span>
+              </div>
+            </div>
+
+            <!-- Class Probabilities Chart Card -->
+            <div class="card obsidian-card">
+              <div class="card-header">
+                <div class="card-title">
+                  <span>📊</span> Class Confidence Distribution
+                </div>
+              </div>
+              <div class="chart-stage probability-stage">
+                <canvas id="probChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instant scan datasets keep the initial stage balanced with the upload panel -->
+          <div class="card obsidian-card sample-card">
+            <div class="card-header">
+              <div class="card-title"><span aria-hidden="true">◈</span> Instant scan datasets</div>
+              <span class="step-badge">6 PREBUILT</span>
+            </div>
+            <p class="sample-card-copy">Pick a complete six-channel trace to run the full detection pipeline end to end.
+            </p>
+            <div class="sample-buttons sample-grid">
+              <button class="sample-btn" data-sample="wannacry">WannaCry (Ransomware)</button>
+              <button class="sample-btn" data-sample="conti">Conti (Ransomware)</button>
+              <button class="sample-btn" data-sample="lockbit">LockBit (Ransomware)</button>
+              <button class="sample-btn" data-sample="idle">Idle Windows (Benign)</button>
+              <button class="sample-btn" data-sample="firefox">Firefox (Benign)</button>
+              <button class="sample-btn" data-sample="zip">Zip Compression (Benign)</button>
+            </div>
+          </div>
+
+          <div id="empty-state-prompt" class="hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SCAN HISTORY TAB -->
+    <section id="tab-history" class="tab-pane">
+      <div class="card obsidian-card">
+        <div class="card-header">
+          <div class="card-title"><span>🕒</span> Infinity Scan History Database (SQLite)</div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Scan ID</th>
+              <th>Timestamp</th>
+              <th>Trace Source</th>
+              <th>Verdict</th>
+              <th>Confidence</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody">
+            <tr>
+              <td colspan="6" style="text-align:center;">Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. RESEARCH BENCHMARKS TAB -->
+    <section id="tab-evaluation" class="tab-pane">
+      <div id="eval-content">
+        <p>Loading evaluation metrics...</p>
+      </div>
+    </section>
+
+    <!-- 4. RESEARCHER CONSOLE TAB -->
+    <section id="tab-dataset" class="tab-pane">
+      <div id="dataset-content">
+        <p>Loading researcher console...</p>
+      </div>
+    </section>
+
+    <!-- 5. SECURITY ANALYTICS TAB -->
+    <section id="tab-analytics" class="tab-pane">
+      <div class="card obsidian-card analytics-empty" id="analytics-empty">
+        <div class="analytics-empty-icon">📊</div>
+        <h2>Security analytics</h2>
+        <p>Run a scan to unlock the risk-factor breakdown, feature-attribution charts, and fleet-wide trends.</p>
+        <button class="btn btn-secondary" type="button" data-goto-tab="tab-detection">Go to Live Detection</button>
+      </div>
+      <div id="analytics-content" class="hidden"></div>
+    </section>
+
+    <!-- 6. MODEL REGISTRY TAB (Hidden) -->
+    <section id="tab-developer" class="tab-pane" style="display:none;" aria-hidden="true">
+      <div id="developer-content">
+        <p>Loading model registry...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    RanSMAP Research Console &bull; 1D-CNN + Stacked LSTM Hypervisor Detection &bull; Direct local access
+  </footer>
+
+  <!-- Vanilla JavaScript Application Scripts -->
+  <script src="/js/config.js?v=2.2.0"></script>
+  <script src="/js/api.js?v=2.2.0"></script>
+  <script src="/js/chart.js?v=2.2.0"></script>
+  <script src="/js/app.js?v=2.2.0"></script>
+</body>
+
+</html>
