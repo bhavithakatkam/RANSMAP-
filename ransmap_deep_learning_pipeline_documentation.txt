@@ -1,0 +1,92 @@
+RanSMAP: Deep Learning Pipeline for Ransomware Detection
+========================================================
+
+This document provides an in-depth technical overview of the Machine Learning and Deep Learning pipeline implemented for the RanSMAP (Ransomware Storage and Memory Access Patterns) project. 
+
+The pipeline processes low-level storage and memory access logs intercepted by a thin hypervisor (BitVisor) and utilizes a hybrid 1D-CNN + LSTM deep learning architecture to detect ransomware attacks within the first 30 seconds of execution.
+
+--------------------------------------------------------
+1. Data Preprocessing & Windowing Strategy
+--------------------------------------------------------
+The raw dataset consists of six continuous log files per execution, capturing raw hardware-level accesses:
+* Storage Logs: ata_read, ata_write
+* Memory Logs: mem_read, mem_write, mem_readwrite, mem_exec
+
+Because deep learning models require fixed-length sequential inputs, the raw time-series logs are converted into sequential feature vectors using a sliding window approach:
+* Detection Duration (T_d): 30.0 seconds. The model evaluates the first 30 seconds of execution to ensure early detection before massive file encryption occurs.
+* Time Window (T_window): 0.1 seconds. The data is sliced into 100-millisecond intervals. 
+* Step Size (epsilon): 0.1 seconds. 
+
+For each time window, the pipeline extracts a 23-dimensional feature vector.
+
+--------------------------------------------------------
+2. Feature Engineering (23-Dimensional Vector)
+--------------------------------------------------------
+The pipeline extracts specific mathematical and statistical features that differentiate malicious encryption from benign software behavior without relying on high-level OS semantics (like API calls).
+
+A. Storage Access Features (5 Dimensions)
+Derived from ata_read and ata_write logs. These features monitor aggressive file system activities:
+1. T_s,r: Average read throughput (bytes per window).
+2. T_s,w: Average write throughput (bytes per window).
+3. V_s,r: Variance of read Logical Block Addresses (LBAs).
+4. V_s,w: Variance of written LBAs. Highlights sequential vs. random disk access.
+5. H_s,w: Normalized Shannon Entropy of written sectors.
+   * High entropy strongly correlates with ransomware writing encrypted, highly randomized data to the disk.
+
+B. Memory Access Features (18 Dimensions)
+Derived from Extended Page Table (EPT) violations logged by the hypervisor. These capture in-memory encryption and obfuscation tactics:
+1. H_m,w: Average Shannon entropy of written memory pages.
+2. H_m,rw: Average Shannon entropy of read/write memory pages.
+3. C_4KB (4 Features): Count of 4 KiB page accesses across Read, Write, Read/Write, and Execute operations.
+4. C_2MB (4 Features): Count of 2 MiB page accesses across all 4 operations.
+5. C_MMIO (4 Features): Count of Memory-Mapped I/O (MMIO) accesses across all 4 operations.
+6. V_m (4 Features): Variance of accessed Guest Physical Addresses (GPAs) for Read, Write, Read/Write, and Execute operations.
+
+--------------------------------------------------------
+3. Deep Learning Architecture (1D-CNN + LSTM)
+--------------------------------------------------------
+The processed data forms a sequence of vectors of shape (Sequence_Length, 23), which is fed into a hybrid spatio-temporal deep learning model.
+
+Architecture Topology:
+1. 1D Convolutional Layer (Conv1D):
+   * Filters: 23 (matches feature dimension).
+   * Kernel Size: 10.
+   * Activation: Linear.
+   * Purpose: Acts as a temporal feature extractor, sliding across the time steps to find localized patterns.
+
+2. Max Pooling Layer (MaxPooling1D):
+   * Pool Size: 2.
+   * Purpose: Downsamples the temporal dimension, reducing computational load and filtering out minor noise.
+
+3. First Recurrent Layer (LSTM 1):
+   * Units: 256.
+   * Return Sequences: True.
+   * Purpose: Learns short-term to medium-term sequential dependencies in the feature evolution.
+
+4. Second Recurrent Layer (LSTM 2):
+   * Units: 256.
+   * Return Sequences: False.
+   * Purpose: Aggregates the entire sequence into a singular, dense vector representation.
+
+5. Fully Connected Output (Dense):
+   * Units: 2 (Binary Classification) or 12 (Multiclass).
+   * Activation: Softmax.
+   * Purpose: Outputs the final class probabilities.
+
+--------------------------------------------------------
+4. Model Training & Evaluation Strategy
+--------------------------------------------------------
+* Loss Function: Categorical Cross-Entropy.
+* Optimizer: Adam (Adaptive Moment Estimation) for fast convergence.
+* Data Split: 80% Training / 20% Testing.
+* Classification Targets:
+  1. Binary Classification: Benign (0) vs. Ransomware (1).
+  2. 12-Class Classification: Differentiating specific benign software from specific ransomware families.
+* Evaluation Metrics: Precision, Recall, and Micro-averaged F1-Score.
+
+--------------------------------------------------------
+5. Usage
+--------------------------------------------------------
+To run this ML pipeline:
+1. Ensure kagglehub, tensorflow, pandas, and scikit-learn are installed.
+2. Run the main python script. The script will automatically download the RanSMAP dataset via Kaggle, parse the ata and mem logs, construct the 23D sequences, and train the CNN-LSTM model.

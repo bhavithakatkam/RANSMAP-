@@ -1,0 +1,131 @@
+# ==============================================================================
+# RanSMAP Project .gitignore
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Datasets & raw execution traces (too large / provided separately)
+# ------------------------------------------------------------------------------
+dataset/
+uploaded_datasets/
+backend/uploaded_temp/
+sample_benign_6files/
+sample_ransomware_6files/
+test_logs/
+*.npz
+
+# NOTE: The bundled `samples/` traces ARE tracked. They are small demo traces
+# used by the test suite and the live detection console. User-uploaded and
+# research datasets above are excluded.
+
+# ------------------------------------------------------------------------------
+# 2. Large model weights & checkpoints
+#    The shipped baseline_binary model IS tracked so the detector works out of
+#    the box. Retrained candidates under versions/ are NOT tracked (generated
+#    at runtime).
+# ------------------------------------------------------------------------------
+saved_models/versions/
+*.h5
+*.weights.h5
+*.pkl
+*.pt
+*.pth
+*.onnx
+!saved_models/baseline_binary/
+!saved_models/baseline_binary/*
+!saved_models/active_model.json
+
+# ------------------------------------------------------------------------------
+# 3. Python bytecode & cache
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.cache/
+
+# ------------------------------------------------------------------------------
+# 4. Virtual environments
+# ------------------------------------------------------------------------------
+.venv/
+venv/
+.env/
+ENV/
+env.bak/
+venv.bak/
+.venv311/
+.venv_old/
+.venv311.pip-backup/
+
+# ------------------------------------------------------------------------------
+# 5. Secrets, credentials & environment configs (NEVER commit API keys)
+# ------------------------------------------------------------------------------
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.cert
+*.secret
+credentials.json
+secrets.json
+backend/.initial_admin_credentials
+.admin_key
+!.env.example
+
+# ------------------------------------------------------------------------------
+# 6. Database files & runtime state
+# ------------------------------------------------------------------------------
+*.db
+*.sqlite
+*.sqlite3
+backend/*.db
+backend/uploaded_temp/
+
+# ------------------------------------------------------------------------------
+# 7. Compressed archives & distribution ZIPs
+# ------------------------------------------------------------------------------
+*.zip
+*.tar
+*.gz
+*.rar
+*.7z
+
+# ------------------------------------------------------------------------------
+# 8. Logs, output & Jupyter checkpoints
+# ------------------------------------------------------------------------------
+logs/
+outputs/
+*.log
+.ipynb_checkpoints/
+
+# ------------------------------------------------------------------------------
+# 9. IDE & operating system files
+# ------------------------------------------------------------------------------
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+
+# ------------------------------------------------------------------------------
+# 10. Scratch & local utilities
+# ------------------------------------------------------------------------------
+scratch/
